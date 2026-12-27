@@ -1,1 +1,28 @@
-plugins { id 'com.android.application' version '8.5.2' apply false }
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'id.milirkayu.game'
+    compileSdk 34
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    defaultConfig {
+        applicationId 'id.milirkayu.game'
+        minSdk 21          // Android 5.0
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+}
+
+// three.js diunduh sekali saat membangun, supaya game bisa dimainkan tanpa internet
+tasks.register('unduhThree') {
+    def tujuan = file('src/main/assets/three.min.js')
+    doLast {
+        if (!tujuan.exists()) {
+            new URL('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').withInputStream { masuk -> tujuan.withOutputStream { it << masuk } }
+        }
+    }
+}
+preBuild.dependsOn 'unduhThree'
