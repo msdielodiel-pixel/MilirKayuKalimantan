@@ -1,0 +1,18 @@
+MILIR KAYU KALIMANTAN - cara membuat APK (Android 5.0 ke atas)
+
+CARA 1: Android Studio (komputer)
+1. Ekstrak ZIP ini.
+2. Buka Android Studio, pilih Open, lalu pilih folder hasil ekstrak.
+3. Tunggu sinkronisasi selesai (perlu internet).
+4. Menu Build > Build App Bundle(s) / APK(s) > Build APK(s).
+5. APK ada di app/build/outputs/apk/debug/app-debug.apk
+
+CARA 2: GitHub (tanpa memasang apa pun)
+1. Buat repositori baru di github.com.
+2. Unggah semua isi folder ini, termasuk folder .github
+3. Buka tab Actions, pilih "Buat APK", tunggu sampai bertanda hijau.
+4. Unduh "MilirKayu-apk" di bagian Artifacts, lalu ekstrak.
+
+Pasang di HP: salin app-debug.apk, ketuk, dan izinkan pemasangan dari sumber ini.
+Di Android lama, perbarui "Android System WebView" lewat Play Store.
+APK ini versi uji (debug), bukan untuk diunggah ke Play Store.
